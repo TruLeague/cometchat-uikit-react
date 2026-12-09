@@ -612,6 +612,7 @@ const CometChatMessageList = (props: MessageListProps) => {
   const isOnBottomRef = useRef<boolean>(false);
   const showSmartRepliesRef = useRef<boolean>(props.showSmartReplies || false);
   const hasReachedBottomRef = useRef<boolean>(false);
+  const pendingHistorySendsRef = useRef(new Map<string, CometChat.BaseMessage>());
   const hasVisibleAreaRef = useRef<boolean>(false);
   const pendingMessagesMapRef = useRef<{ [runId: string]: (CometChat.AIAssistantMessage | CometChat.AIToolArgumentMessage | CometChat.AIToolResultMessage)[] }>({});
   const messageInfoPopupRef = useRef<HTMLDivElement>(null);
@@ -1250,8 +1251,9 @@ const CometChatMessageList = (props: MessageListProps) => {
    * Completes the initial message load with a 100ms delay to ensure proper DOM rendering.
    * Prevents race conditions and UI flickering by allowing the current render cycle to finish.
    */
-  function markInitialLoadComplete() {
+  function markInitialLoadComplete(requestContext = messageIdRef.current) {
     setTimeout(() => {
+      if (requestContext !== messageIdRef.current) return;
       setHasCompletedInitialLoad(true);
       setMessageListState(States.loaded);
       setIsMessageRepliedToAvailable(false);
@@ -2131,15 +2133,22 @@ const CometChatMessageList = (props: MessageListProps) => {
      * Function to fetch previous messages.
      * @returns {Promise<boolean | CometChat.CometChatException>} - Returns a promise that resolves if the operation is successful or rejects with an error if it fails.
      */
-  const fetchPreviousMessages: () => Promise<boolean | CometChat.CometChatException> = useCallback(() => {
+  const fetchPreviousMessages: (loadLatest?: boolean) => Promise<boolean | CometChat.CometChatException> = useCallback((loadLatest = false) => {
+    const requestContext = messageIdRef.current;
     return new Promise(async (resolve, reject) => {
       try {
         let messageToScroll: null | CometChat.BaseMessage = null
-        if (shouldScrollToMessage && (goToMessageId || quotedMessageId)) {
+        if (!loadLatest && shouldScrollToMessage && (goToMessageId || quotedMessageId)) {
           setShouldScrollDirectly(false)
           messageToScroll = await CometChat.getMessageDetails(goToMessageId || quotedMessageId);
         }
-        setMessageListState(States.loading);
+        if (requestContext !== messageIdRef.current) {
+          resolve(false);
+          return;
+        }
+        if (!loadLatest || totalMessagesCountRef.current === 0) {
+          setMessageListState(States.loading);
+        }
 
         let unreadMessageCount = 0;
 
@@ -2185,9 +2194,13 @@ const CometChatMessageList = (props: MessageListProps) => {
           }
         }
 
+        if (requestContext !== messageIdRef.current) {
+          resolve(false);
+          return;
+        }
         if (!isFetchingPreviousMessagesRef.current) {
           isFetchingPreviousMessagesRef.current = true;
-          let targetMessageId = (shouldScrollToMessage && (goToMessageId || quotedMessageId))
+          let targetMessageId = loadLatest ? undefined : (shouldScrollToMessage && (goToMessageId || quotedMessageId))
             ? Number(goToMessageId || quotedMessageId)
             : messageIdRef.current.prevMessageId;
 
@@ -2203,6 +2216,10 @@ const CometChatMessageList = (props: MessageListProps) => {
           );
           messageListManagerRef?.current.previous.fetchPreviousMessages().then(
             (messagesList: CometChat.BaseMessage[]) => {
+              if (requestContext !== messageIdRef.current) {
+                resolve(false);
+                return;
+              }
               if (messageToScroll && isPartOfCurrentChatForSDKEvent(messageToScroll)) {
                 messagesList.push(messageToScroll);
               }
@@ -2274,14 +2291,15 @@ const CometChatMessageList = (props: MessageListProps) => {
                   });
                 });
                 setTimeout(() => {
-                  if (shouldScrollToMessage && goToMessageId) {
+                  if (requestContext !== messageIdRef.current) return;
+                  if (!loadLatest && shouldScrollToMessage && goToMessageId) {
                     messageIdRef.current.nextMessageId = Number(goToMessageId);
                     fetchNextMessages().then(() => {
                       scrollToMessage()
                       setShouldScrollToMessage(false)
                       markInitialLoadComplete()
                     })
-                  } else if (messageRepliedTo) {
+                  } else if (!loadLatest && messageRepliedTo) {
                     messageIdRef.current.nextMessageId = Number(messageRepliedTo);
                     fetchNextMessages().then(() => {
                       scrollToMessage()
@@ -2371,13 +2389,22 @@ const CometChatMessageList = (props: MessageListProps) => {
               }
             },
             (error: CometChat.CometChatException) => {
+              if (requestContext !== messageIdRef.current) {
+                resolve(false);
+                return;
+              }
               isFetchingPreviousMessagesRef.current = false;
-              if (messageList?.length <= 0) {
+              if (loadLatest && totalMessagesCountRef.current > 0) {
+                setMessageListState(States.loaded);
+              } else if (messageList?.length <= 0) {
                 setMessageListState(States.error);
               }
               if (error.code != "REQUEST_IN_PROGRESS") {
                 errorHandler(error, "fetchPreviousMessages");
                 reject(error);
+              }
+              else if (loadLatest && totalMessagesCountRef.current > 0) {
+                resolve(false);
               }
               else {
                 setMessageListState(States.loading)
@@ -2388,10 +2415,17 @@ const CometChatMessageList = (props: MessageListProps) => {
           resolve(true);
         }
       } catch (error: any) {
-        if (messageList?.length <= 0) {
+        if (requestContext !== messageIdRef.current) {
+          resolve(false);
+          return;
+        }
+        if (loadLatest && totalMessagesCountRef.current > 0) {
+          setMessageListState(States.loaded);
+        } else if (messageList?.length <= 0) {
           setMessageListState(States.error);
         }
         errorHandler(error, "fetchPreviousMessages");
+        if (loadLatest) reject(error);
       }
     });
   }, [
@@ -2615,6 +2649,7 @@ const CometChatMessageList = (props: MessageListProps) => {
       */
 
   const fetchNextMessages: () => Promise<boolean | CometChat.CometChatException> = useCallback(() => {
+    const requestContext = messageIdRef.current;
     return new Promise((resolve, reject) => {
       try {
         if (messageIdRef.current.nextMessageId) {
@@ -2637,6 +2672,10 @@ const CometChatMessageList = (props: MessageListProps) => {
           const pageSize = nextManager.messagesRequest?.getLimit() ?? 30;
           nextManager.fetchNextMessages().then(
             (messagesList: CometChat.BaseMessage[]) => {
+              if (requestContext !== messageIdRef.current) {
+                resolve(false);
+                return;
+              }
               if (messagesList) {
                 // SDK requests cache one-page results; fetch from the loaded cursor next time.
                 if (messageListManagerRef.current.next === nextManager) {
@@ -2669,6 +2708,10 @@ const CometChatMessageList = (props: MessageListProps) => {
               }
             },
             (error: any) => {
+              if (requestContext !== messageIdRef.current) {
+                resolve(false);
+                return;
+              }
               if (messageList?.length <= 0) {
                 setMessageListState(States.error);
               }
@@ -3324,6 +3367,10 @@ const CometChatMessageList = (props: MessageListProps) => {
   const onBottomCallback: () => Promise<boolean | CometChat.CometChatException> = useCallback(() => {
     return new Promise((resolve, reject) => {
       try {
+        if (!hasCompletedInitialLoad) {
+          resolve(false);
+          return;
+        }
         if (UnreadMessagesRef.current.length > 0) {
           clearNewMessagesCount();
         }
@@ -3349,6 +3396,7 @@ const CometChatMessageList = (props: MessageListProps) => {
     fetchNextMessages,
     clearNewMessagesCount,
     errorHandler,
+    hasCompletedInitialLoad,
   ]);
 
   /**
@@ -3359,6 +3407,10 @@ const CometChatMessageList = (props: MessageListProps) => {
   const onTopCallback: () => Promise<boolean | CometChat.CometChatException> = useCallback(() => {
     return new Promise((resolve, reject) => {
       try {
+        if (!hasCompletedInitialLoad) {
+          resolve(false);
+          return;
+        }
         setScrollListToBottom(false);
         isOnBottomRef.current = false;
         if (messageListManagerRef.current && messageListManagerRef.current.next) {
@@ -3380,7 +3432,7 @@ const CometChatMessageList = (props: MessageListProps) => {
         errorHandler(error, "onTopCallback");
       }
     });
-  }, [fetchPreviousMessages, errorHandler, isOnBottomRef]);
+  }, [fetchPreviousMessages, errorHandler, isOnBottomRef, hasCompletedInitialLoad]);
 
   /**
  * Function to update the view to focus on a specific message.
@@ -3400,15 +3452,27 @@ const CometChatMessageList = (props: MessageListProps) => {
     []
   );
 
-  const resetRequestBuilder = useCallback(() => {
+  const resetRequestBuilder = useCallback((retainedMessages: CometChat.BaseMessage[] = []) => {
     messageListManagerRef.current.previous = null;
     messageListManagerRef.current.next = null;
     messageIdRef.current = { prevMessageId: 0, nextMessageId: 0 };
-    setMessageList([]);
+    const request = messageIdRef.current;
+    isFetchingPreviousMessagesRef.current = false;
+    totalMessagesCountRef.current = retainedMessages.length;
+    setMessageList(retainedMessages);
+    if (retainedMessages.length > 0) {
+      setHasCompletedInitialLoad(false);
+      setMessageListState(States.loading);
+    }
     setHasTargetMessageId(false);
     setShouldScrollToMessage(false);
     setHasReachedOldestMessage(false);
-    fetchPreviousMessages();
+    // The request reports its error; keep the successfully sent bubble visible.
+    fetchPreviousMessages(true).catch(() => undefined).finally(() => {
+      if (retainedMessages.length > 0 && messageIdRef.current === request) {
+        markInitialLoadComplete(request);
+      }
+    });
   }, [
     fetchPreviousMessages,
     setMessageList,
@@ -3576,6 +3640,7 @@ const CometChatMessageList = (props: MessageListProps) => {
         (obj: IMessages) => {
           let status = obj.status;
           let message = obj.message;
+          const sendKey = message.getMuid() || String(message.getId());
           let shouldAddMessage = !hasTargetMessageId || (hasTargetMessageId && hasReachedBottomRef.current)
           switch (status) {
             case MessageStatus.inprogress: {
@@ -3584,18 +3649,33 @@ const CometChatMessageList = (props: MessageListProps) => {
               if (isPartOfCurrentChatForUIEvent(message) && shouldAddMessage) {
                 removeMessagesByType(CometChatUIKitConstants.streamMessageTypes.run_started);
                 addMessage(message);
+              } else if (isPartOfCurrentChatForUIEvent(message)) {
+                pendingHistorySendsRef.current.set(sendKey, message);
               }
               break;
             }
             case MessageStatus.success: {
-              if (isPartOfCurrentChatForUIEvent(message) && shouldAddMessage) {
+              if (isPartOfCurrentChatForUIEvent(message)) {
                 if (showNewMessagesBanner) {
                   setShowNewMessagesBanner(false);
                   UnreadMessagesRef.current = [];
                 }
-                updateMessage(CometChatUIKitUtility.clone(message), true);
+                if (shouldAddMessage) {
+                  updateMessage(CometChatUIKitUtility.clone(message), true);
+                } else {
+                  pendingHistorySendsRef.current.set(sendKey, CometChatUIKitUtility.clone(message));
+                  // Replace the historical window with the latest page, keeping concurrent sends.
+                  const retainedMessages = [...pendingHistorySendsRef.current.values()]
+                    .filter(isPartOfCurrentChatForUIEvent);
+                  pendingHistorySendsRef.current.clear();
+                  resetRequestBuilder(retainedMessages);
+                  hasReachedBottomRef.current = true;
+                  isOnBottomRef.current = true;
+                  setScrollListToBottom(true);
+                }
 
               }
+              pendingHistorySendsRef.current.delete(sendKey);
               if (isThreadOfCurrentChatForUIEvent(message)) {
                 updateReplyCount(CometChatUIKitUtility.clone(message));
               }
@@ -3603,6 +3683,7 @@ const CometChatMessageList = (props: MessageListProps) => {
               break;
             }
             default:
+              pendingHistorySendsRef.current.delete(sendKey);
               updateMessage(message, true);
               if (isThreadOfCurrentChatForUIEvent(message)) {
                 updateReplyCount(CometChatUIKitUtility.clone(message));
@@ -3898,6 +3979,7 @@ const CometChatMessageList = (props: MessageListProps) => {
     errorHandler,
     showFooterPanelView,
     hasTargetMessageId,
+    resetRequestBuilder,
     isAgentChat,
   ]);
 
