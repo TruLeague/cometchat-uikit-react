@@ -380,12 +380,15 @@ getMessageSentAtDateFormat(messageSentAtDateTimeFormat?:CalendarObject) {
   getStatusInfoView = (_messageObject: CometChat.BaseMessage,
     _alignment: MessageBubbleAlignment, hideReceipts?: boolean, messageSentAtDateTimeFormat?: CalendarObject, showError?: boolean
   ) => {
+    // The retired metadata-tagging flow could set editedAt without changing the text.
+    const legacyMetadata = (_messageObject as CometChat.TextMessage).getMetadata?.() as { profanity?: boolean | string } | undefined;
+    const hideLegacyEditedLabel = legacyMetadata?.profanity === true || legacyMetadata?.profanity === 'true';
     if (!(_messageObject instanceof CometChat.Action) && !(_messageObject instanceof CometChat.Call) && (_messageObject.getType() != "meeting" || (_messageObject.getType() == "meeting" && _messageObject.getDeletedAt()))) {
       return (
         <div
           className="cometchat-message-bubble__status-info-view"
         >
-          {!_messageObject.getDeletedAt() && _messageObject.getType() == CometChatUIKitConstants.MessageTypes.text && _messageObject.getEditedAt() && !(_messageObject as any).getMetadata?.()?.profanity ? <span className="cometchat-message-bubble__status-info-view-helper-text">  {getLocalizedString("message_list_action_edited")} </span> : null}
+          {!_messageObject.getDeletedAt() && _messageObject.getType() == CometChatUIKitConstants.MessageTypes.text && _messageObject.getEditedAt() && !hideLegacyEditedLabel ? <span className="cometchat-message-bubble__status-info-view-helper-text">  {getLocalizedString("message_list_action_edited")} </span> : null}
 
           {this.getBubbleStatusInfoDate(_messageObject, messageSentAtDateTimeFormat)}
           {!hideReceipts && this.getBubbleStatusInfoReceipt(_messageObject, hideReceipts,showError)}
