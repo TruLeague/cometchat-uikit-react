@@ -1917,7 +1917,7 @@ const CometChatMessageList = (props: MessageListProps) => {
             item?.getCategory() + "_" + item?.getType()
           ]?.bottomView(item, _alignment);
         } else if (getIsMessageModerated(item) && !hideModerationView) {
-          return new MessageUtils().getModeratedMessageBottomView(item);
+          return new MessageUtils().getModeratedMessageBottomView();
         }
         return null;
       } catch (error: any) {
@@ -1957,11 +1957,7 @@ const CometChatMessageList = (props: MessageListProps) => {
     let isModerated = false;
 
     if(message instanceof CometChat.MediaMessage || message instanceof CometChat.TextMessage){
-      const isDisapproved = message.getModerationStatus() === CometChatUIKitConstants.moderationStatus.disapproved;
-      const isSentByMe = loggedInUserRef.current?.getUid() === message.getSender()?.getUid();
-      const metadata = (message as any).getMetadata?.() ?? {};
-      const isConfirmedProfanity = metadata.profanity === true;
-      isModerated = isDisapproved && isSentByMe && isConfirmedProfanity;
+      isModerated = message.getModerationStatus() === CometChatUIKitConstants.moderationStatus.disapproved && loggedInUserRef.current?.getUid() === message.getSender()?.getUid();
     }
     return isModerated;
   }
