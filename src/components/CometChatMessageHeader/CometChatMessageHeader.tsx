@@ -611,6 +611,7 @@ export const CometChatMessageHeader = (props: MessageHeaderProps) => {
                             }
                         }}
                         className="cometchat-message-header__back-button_mobile_app-wrapper"
+                        data-mixpanel-action="chat-go-back"
                         role="button"
                         aria-label="Back"
                         tabIndex={0}
@@ -632,7 +633,8 @@ export const CometChatMessageHeader = (props: MessageHeaderProps) => {
                     if (onBack) {
                         onBack()
                     }
-                }} className={isMobilePanel ? "cometchat-message-header__back-button-mobile" : "cometchat-message-header__back-button"}>
+                }} className={isMobilePanel ? "cometchat-message-header__back-button-mobile" : "cometchat-message-header__back-button"}
+                    data-mixpanel-action="chat-go-back">
                 </div>
             );
         } catch (error) {
