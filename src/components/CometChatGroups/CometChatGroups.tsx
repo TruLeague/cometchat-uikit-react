@@ -479,7 +479,7 @@ export function CometChatGroups(props: GroupsProps) {
                 }
                 case SelectionMode.multiple: {
                     return (
-                        <CometChatCheckbox
+                        <CometChatCheckbox data-mixpanel-action="select-chat-group"
                             onCheckBoxValueChanged={e => onSelect?.(group, e.checked)}
                         />
                     );

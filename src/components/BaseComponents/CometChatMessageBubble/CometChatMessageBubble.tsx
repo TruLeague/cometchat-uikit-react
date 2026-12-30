@@ -443,6 +443,7 @@ const CometChatMessageBubble = (props: MessageBubbleProps) => {
     }
     const sheetContent = (
       <div
+        data-mixpanel-action="close-message-actions"
         className="cometchat-message-bubble__mobile-options-backdrop"
         onClick={closeMobileOptions}
         onTouchStart={closeMobileOptions}
@@ -506,6 +507,7 @@ const CometChatMessageBubble = (props: MessageBubbleProps) => {
                 ))}
               </div>
               <button
+                data-mixpanel-action="close-message-actions"
                 className="cometchat-message-bubble__mobile-options-cancel"
                 type="button"
                 onClick={(event) => {

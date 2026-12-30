@@ -266,6 +266,7 @@ const CometChatAudioBubble = (props: AudioBubbleProps) => {
                 </svg>
 
                 <div
+                    data-mixpanel-action="cancel-chat-audio-download"
                     className="cometchat-audio-bubble__tail-view-download-stop"
                     onClick={cancelDownload}
                     role="button"
@@ -299,6 +300,7 @@ const CometChatAudioBubble = (props: AudioBubbleProps) => {
                <div className="cometchat-audio-bubble__leading-view" style={isLoading ? {pointerEvents:"none"} : {}}  >
                     {isPlaying ? (
                         <div
+                            data-mixpanel-action="pause-chat-audio"
                             className="cometchat-audio-bubble__leading-view-pause"
                             onClick={handlePlayPause}
                             role="button"
@@ -315,6 +317,7 @@ const CometChatAudioBubble = (props: AudioBubbleProps) => {
                         </div>
                     ) : (
                         <div
+                            data-mixpanel-action="play-chat-audio"
                             className="cometchat-audio-bubble__leading-view-play"
                             onClick={handlePlayPause}
                             role="button"
@@ -341,6 +344,7 @@ const CometChatAudioBubble = (props: AudioBubbleProps) => {
                 <div className="cometchat-audio-bubble__tail-view" style={isLoading ? {pointerEvents:"none"} : !isDownloading ? { display: 'flex', alignSelf: 'center' } : {}} >
                     {isDownloading ? getProgressBar() : (
                         <div
+                            data-mixpanel-action="download-chat-audio"
                             className="cometchat-audio-bubble__tail-view-download"
                             onClick={downloadAudio}
                             role="button"

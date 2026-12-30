@@ -1959,11 +1959,12 @@ try {
     // If editing a message, only show send button, never mic
     if (state.textMessageToEdit !== null) {
       if (sendButtonView) {
-        return <div onClick={onSendclick}>{sendButtonView}</div>;
+        return <div data-mixpanel-action="send-message" onClick={onSendclick}>{sendButtonView}</div>;
       }
       return (
         <div className={`cometchat-message-composer__send-button ${showSend ? "cometchat-message-composer__send-button-active" : ""}`}>
           <CometChatButton
+            data-mixpanel-action="send-message"
             onClick={onSendclick}
             iconURL={SendIconFill}
             hoverText={getLocalizedString("message_composer_send_message_icon_hover")}
@@ -1977,6 +1978,7 @@ try {
       return (
         <div className="cometchat-message-composer__send-button cometchat-message-composer__send-button-active">
           <CometChatButton
+            data-mixpanel-action="send-voice-recording"
             onClick={() => mediaRecorderRef.current?.submit()}
             iconURL={SendIconFill}
             hoverText={getLocalizedString("message_composer_send_message_icon_hover")}
@@ -1992,6 +1994,7 @@ try {
           className={`cometchat-message-composer__voice-recording-action`}
         >
           <CometChatButton
+            data-mixpanel-action="record-voice-message"
             onClick={onVoiceRecordingBtnClick}
             hoverText={getLocalizedString(
               "message_composer_voice_notes_icon_hover"
@@ -2014,6 +2017,7 @@ try {
         className={`cometchat-message-composer__send-button ${showSend ? "cometchat-message-composer__send-button-active" : ""}`}
       >
         <CometChatButton
+          data-mixpanel-action="send-message"
           onClick={onSendclick}
           iconURL={SendIconFill}
           hoverText={getLocalizedString("message_composer_send_message_icon_hover")}
@@ -2207,6 +2211,7 @@ try {
    try {
     const defaultSecondaryBtn = (
       <CometChatButton
+        data-mixpanel-action="attach-upload-media"
         hoverText={getLocalizedString("message_composer_attach_icon_hover")}
         onClick={onSecondaryBtnClick}
         iconURL={
@@ -2533,6 +2538,7 @@ try {
           ) : null}
           <div className="cometchat-message-composer__clipboard-preview-actions">
             <button
+              data-mixpanel-action="cancel-media-upload"
               type="button"
               onClick={clearPendingAttachment}
               className="cometchat-message-composer__clipboard-preview-cancel"
@@ -2623,6 +2629,7 @@ try {
     // Use default auxiliary button
     const defaultAuxiliaryBtn = (
       <CometChatButton
+        data-mixpanel-action="open-emoji-picker"
         onClick={onEmojiButtonClick}
         aria-haspopup="dialog"
         aria-expanded={state.contentToDisplay === "emojiKeyboard"}
@@ -2761,6 +2768,7 @@ try {
     // Purposely not given classname
     return (
       <input
+        data-mixpanel-action="select-chat-attachment-file"
         style={{
           display: "none"
         }}

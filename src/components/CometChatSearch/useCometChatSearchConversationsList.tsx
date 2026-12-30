@@ -1813,6 +1813,7 @@ export function useCometChatSearchConversationsList(props: UseCometChatSearchCon
     return (
       <div className="cometchat-search-conversations__see-more">
         <CometChatButton
+          data-mixpanel-action="show-more-conversation-search-results"
           text={seeMoreButtonText}
           onClick={loadMoreResults}
         />

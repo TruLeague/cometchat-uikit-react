@@ -800,6 +800,7 @@ const getMessageTitle = useCallback((message: CometChat.BaseMessage): string => 
     return (
       <div className="cometchat-search-messages__see-more">
         <CometChatButton
+          data-mixpanel-action="show-more-message-search-results"
           text={seeMoreButtonText}
           onClick={loadMoreResults}
         />

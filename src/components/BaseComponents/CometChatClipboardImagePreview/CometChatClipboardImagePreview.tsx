@@ -43,6 +43,7 @@ const CometChatClipboardImagePreview: FC<CometChatClipboardImagePreviewProps> = 
         ) : null}
         <div className="cometchat-message-composer__clipboard-preview-actions">
           <button
+            data-mixpanel-action="cancel-media-upload"
             type="button"
             onClick={handleCancel}
             className="cometchat-message-composer__clipboard-preview-cancel"

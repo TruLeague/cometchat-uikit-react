@@ -327,6 +327,7 @@ export const CometChatReactionList: React.FC<ReactionListProps> = ({
     
             return reactionsObject.map((reactionObject) => (
                 <button
+                    data-mixpanel-action="filter-message-reactions"
                     type="button"
                     className={`cometchat-reaction-list__tabs-tab ${selectedReaction === reactionObject.id && "cometchat-reaction-list__tabs-tab-active"}`}
                     onClick={() => { setSelectedReaction(reactionObject.id); selectedRecRef.current = reactionObject.id }}

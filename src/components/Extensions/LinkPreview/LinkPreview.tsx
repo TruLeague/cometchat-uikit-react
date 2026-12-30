@@ -79,6 +79,7 @@ const LinkPreview = (props: LinkPreviewProps) => {
         className={`cometchat-link-bubble ${!isSentByMe ? "cometchat-link-bubble-incoming" : "cometchat-link-bubble-outgoing"}`}>
         {image && (
           <img
+            data-mixpanel-action="open-message-link-preview"
             className="cometchat-link-bubble__preview-image"
             src={image}
             alt={title}
@@ -88,7 +89,8 @@ const LinkPreview = (props: LinkPreviewProps) => {
         <div
           className={`cometchat-link-bubble__preview-body ${!image ? "cometchat-link-bubble__preview-body-rounded" : ""}`}
         >
-          <div 
+          <div
+            data-mixpanel-action="open-message-link-preview"
             className="cometchat-link-bubble__preview-body-content" 
             onClick={handleClick}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleClick(); } }}
@@ -118,6 +120,7 @@ const LinkPreview = (props: LinkPreviewProps) => {
           </div>
           {favIconURL && showFavIcon && !image && (
             <img
+              data-mixpanel-action="open-message-link-preview"
               className="cometchat-link-bubble__preview-body-fav-icon"
               src={favIconURL}
               alt="icon"

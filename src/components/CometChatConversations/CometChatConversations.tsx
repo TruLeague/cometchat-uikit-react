@@ -1747,7 +1747,7 @@ export function CometChatConversations(props: ConversationsProps) {
         case SelectionMode.multiple:
           return (
             <div className="cometchat-conversations__multiple-select">
-              <CometChatCheckbox
+              <CometChatCheckbox data-mixpanel-action="select-conversation"
                 onCheckBoxValueChanged={(e) =>
                   onSelect?.(conversation, e.checked)
                 }

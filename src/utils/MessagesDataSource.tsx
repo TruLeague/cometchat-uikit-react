@@ -426,7 +426,7 @@ getMessageSentAtDateFormat(messageSentAtDateTimeFormat?:CalendarObject) {
         !(_messageObject.getType() == "meeting") &&
         !(_messageObject.getDeletedAt())
         ) {
-      return <div style={{ width: '100%' }} onClick={() => {
+      return <div data-mixpanel-action="go-to-replied-message" style={{ width: '100%' }} onClick={() => {
         if(onReplyPreviewClick){
           onReplyPreviewClick(_messageObject)
         }
@@ -545,7 +545,7 @@ getMessageSentAtDateFormat(messageSentAtDateTimeFormat?:CalendarObject) {
       },
       options: undefined,
       footerView: (message: CometChat.BaseMessage) => {
-        return <button type="button" title={getLocalizedString("message_list_option_copy")} className="cometchat-ai-assistant-message-bubble__copy" style={{ cursor: 'pointer' }} onClick={() => this.handleCopy(message as CometChat.AIAssistantMessage)} aria-label="Copy message">
+        return <button data-mixpanel-action="copy-ai-assistant-message" type="button" title={getLocalizedString("message_list_option_copy")} className="cometchat-ai-assistant-message-bubble__copy" style={{ cursor: 'pointer' }} onClick={() => this.handleCopy(message as CometChat.AIAssistantMessage)} aria-label="Copy message">
 
         </button>
       },

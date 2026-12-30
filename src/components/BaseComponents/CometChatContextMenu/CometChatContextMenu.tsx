@@ -211,6 +211,7 @@ const CometChatContextMenu = (props: ContextMenuProps) => {
     const getMoreButton = useCallback(() => {
         return (
             <button
+                data-mixpanel-action="open-chat-options"
                 type="button"
                 title={moreIconHoverText}
                 onClick={handleMenuClick}
@@ -633,6 +634,7 @@ const CometChatContextMenu = (props: ContextMenuProps) => {
         
     function getFullScreenOverlay() {
         return <div
+            data-mixpanel-action="close-chat-popover"
             className="cometchat-popover__overlay"
             style={{
                 position: 'fixed',

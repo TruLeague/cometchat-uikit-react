@@ -497,7 +497,7 @@ export function CometChatUsers(props: UsersProps) {
         );
       } else {
         tailViewContent = (
-          <CometChatCheckbox
+          <CometChatCheckbox data-mixpanel-action="select-chat-user"
             key={user.getUid()}
             checked={selectedUsers.includes(user.getUid()) ? true : false}
             onCheckBoxValueChanged={(e) => {

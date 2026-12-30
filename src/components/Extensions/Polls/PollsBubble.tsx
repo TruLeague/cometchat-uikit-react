@@ -145,6 +145,7 @@ const PollsBubble = (props: PollsBubbleProps) => {
         <ul className="cometchat-polls-bubble__options" role="radiogroup" aria-label="Poll options">
           {pollOptions.map((option) => (
             <li
+              data-mixpanel-action="vote-in-poll"
               key={option.id}
               onClick={() => answerPollQuestion(option)}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); answerPollQuestion(option); } }}

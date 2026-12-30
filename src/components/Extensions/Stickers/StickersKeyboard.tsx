@@ -285,6 +285,7 @@ const onWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
   categoryStickerUrl.map((sticker, index) => (
     <React.Fragment key={sticker.stickerSetName || `sticker-tab-${index}`}>
       <button
+        data-mixpanel-action="select-sticker-set"
         type="button"
         className={`cometchat-sticker-keyboard__tab ${
           activeTab === sticker.stickerSetName
@@ -312,6 +313,7 @@ const onWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
             {
   activeStickerList.map((sticker, index) => (
     <button
+      data-mixpanel-action="send-sticker"
       type="button"
       key={sticker.stickerUrl || `sticker-item-${index}`}
       onClick={() => sendStickerMessage(sticker)}

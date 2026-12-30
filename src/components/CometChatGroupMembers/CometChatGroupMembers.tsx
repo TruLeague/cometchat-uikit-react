@@ -804,7 +804,7 @@ export function CometChatGroupMembers(props: GroupMembersProps) {
       }
       if (selectionMode === SelectionMode.multiple) {
         return (
-          <CometChatCheckbox
+          <CometChatCheckbox data-mixpanel-action="select-group-member"
             onCheckBoxValueChanged={(e) => onSelect?.(groupMember, e.checked)}
           />
         );
