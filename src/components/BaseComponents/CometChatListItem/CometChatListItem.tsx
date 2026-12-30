@@ -3,6 +3,7 @@ import { CometChatAvatar } from "../CometChatAvatar/CometChatAvatar";
 import { useCometChatListItem } from "./useCometChatListItem";
 
 interface ListItemProps {
+    "data-mixpanel-action"?: string;
     /* unique id to be given for the component. */
     id?: string;
     /* url of the image to be used for the avatar. */
@@ -82,6 +83,7 @@ const CometChatListItem = (props: ListItemProps) => {
                 className="cometchat-list-item"
                 style={style}
                 id={id}
+                data-mixpanel-action={isInteractive ? props["data-mixpanel-action"] ?? "select-chat-list-item" : undefined}
                 onClick={isInteractive ? listItemClick : undefined}
                 onKeyDown={isInteractive ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); listItemClick(e as any); } } : undefined}
                 role={isInteractive ? "button" : undefined}

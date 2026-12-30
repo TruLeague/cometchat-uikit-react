@@ -182,13 +182,13 @@ const CometChatAIAssistantChatComponent = (props: AIAssistantChatProps) => {
             return headerAuxiliaryButtonView;
         }
         return <div className='cometchat-ai-assistant-chat__header-auxiliary-view'>
-            {!hideNewChat && <div className='cometchat-ai-assistant-chat__header-auxiliary-view-new-chat'><CometChatButton hoverText={getLocalizedString("ai_assistant_chat_new_chat")} onClick={onNewChatButtonClick} iconURL={newChatIcon} /></div>}
+            {!hideNewChat && <div className='cometchat-ai-assistant-chat__header-auxiliary-view-new-chat'><CometChatButton data-mixpanel-action="start-ai-assistant-chat" hoverText={getLocalizedString("ai_assistant_chat_new_chat")} onClick={onNewChatButtonClick} iconURL={newChatIcon} /></div>}
             {!hideChatHistory && <div className='cometchat-ai-assistant-chat__header-auxiliary-view-chat-history'>
-                <CometChatButton hoverText={getLocalizedString("ai_assistant_chat_history_title")} onClick={onHistoryButtonClick} iconURL={chatHistoryIcon} />
+                <CometChatButton data-mixpanel-action="open-ai-chat-history" hoverText={getLocalizedString("ai_assistant_chat_history_title")} onClick={onHistoryButtonClick} iconURL={chatHistoryIcon} />
 
             </div>}
             {showCloseButton && <div className='cometchat-ai-assistant-chat__header-auxiliary-view-close-button'>
-                <CometChatButton hoverText={getLocalizedString("thread_close_hover")} onClick={onCloseButtonClicked} iconURL={closeButtonIcon} />
+                <CometChatButton data-mixpanel-action="close-ai-assistant-chat" hoverText={getLocalizedString("thread_close_hover")} onClick={onCloseButtonClicked} iconURL={closeButtonIcon} />
 
             </div>}
         </div>
@@ -237,6 +237,7 @@ const CometChatAIAssistantChatComponent = (props: AIAssistantChatProps) => {
                 {(!hideSuggestedMessages && displaySuggestions && displaySuggestions.length > 0) && <div className="cometchat-ai-assistant-chat__empty-state-suggested-messages">
                     {displaySuggestions.map((suggestion, index) => (
                         <button
+                            data-mixpanel-action="select-ai-suggested-message"
                             key={index}
                             className="cometchat-ai-assistant-chat__suggested-message-pill"
                             onClick={() => {
@@ -341,6 +342,7 @@ const CometChatAIAssistantChatComponent = (props: AIAssistantChatProps) => {
                 {/* Overlay */}
                 {isSidebarOpen && (
                     <div
+                        data-mixpanel-action="close-ai-chat-sidebar"
                         className="cometchat-ai-assistant-chat__sidebar-overlay"
                         onClick={() => setIsSidebarOpen(false)}
                     ></div>

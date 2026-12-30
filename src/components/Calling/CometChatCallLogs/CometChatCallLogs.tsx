@@ -553,6 +553,7 @@ const CometChatCallLogs = (props: CallLogsProps) => {
         }
         return (
           <div
+            data-mixpanel-action="open-call-details"
             className={`cometchat-call-logs__list-item-trailing-view
           ${callType === CometChat.CALL_TYPE.VIDEO ? "cometchat-call-logs__list-item-trailing-view-video" : "cometchat-call-logs__list-item-trailing-view-audio"}`}
             onClick={(e) => {
@@ -592,6 +593,7 @@ const CometChatCallLogs = (props: CallLogsProps) => {
                   verifyCallUser(item, loggedInUser!)?.icon
                 }
                 avatarName={verifyCallUser(item, loggedInUser!)?.getName()}
+                data-mixpanel-action="open-call-details"
                 onListItemClicked={(e) => onItemClick && onItemClick?.(item)}
                 subtitleView={getListItemSubtitleView(item)}
                 trailingView={getListItemTailView(item)}

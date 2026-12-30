@@ -92,6 +92,7 @@ const CometChatTextBubble = (props: TextBubbleProps) => {
                     }}>{textState}</p>
                     {isTruncated && !isExpanded && (
                         <span
+                            data-mixpanel-action="expand-message-text"
                             role="button"
                             className="cometchat-text-bubble__read-more"
                             aria-label="Expand message to read more"
@@ -105,6 +106,7 @@ const CometChatTextBubble = (props: TextBubbleProps) => {
                     )}
                     {isExpanded && isTruncated && (
                         <span
+                            data-mixpanel-action="collapse-message-text"
                             role="button"
                             className="cometchat-text-bubble__read-less"
                             aria-label="Collapse message to show less"

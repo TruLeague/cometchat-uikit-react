@@ -1724,6 +1724,7 @@ export function useCometChatSearchConversationsList(props: UseCometChatSearchCon
       return (
         <div className="cometchat-search__conversations-trailing-view-options">
           <CometChatContextMenu
+            mixpanelScope="conversation"
             data={curOptions as unknown as CometChatActionsIcon[]}
             topMenuSize={2}
             placement={Placement.left}
@@ -1783,6 +1784,7 @@ export function useCometChatSearchConversationsList(props: UseCometChatSearchCon
               title={resolveDisplayName(conversation.getConversationWith().getName(), conversation.getConversationType() === "user" ? conversation.getConversationWith() as CometChat.User : null)}
               titleView={titleView ? titleView(conversation) : undefined}
               leadingView={leadingView ? leadingView(conversation) : undefined}
+              data-mixpanel-action="open-conversation-search-result"
               onListItemClicked={(e) => onItemClick?.(conversation,searchKeyword)}
               subtitleView={getListItemSubtitleView(conversation)}
               menuView={getListItemMenuView(conversation)}
@@ -1813,6 +1815,7 @@ export function useCometChatSearchConversationsList(props: UseCometChatSearchCon
     return (
       <div className="cometchat-search-conversations__see-more">
         <CometChatButton
+          data-mixpanel-action="show-more-conversation-search-results"
           text={seeMoreButtonText}
           onClick={loadMoreResults}
         />

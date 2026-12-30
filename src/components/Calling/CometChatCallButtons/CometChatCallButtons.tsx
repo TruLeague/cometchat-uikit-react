@@ -443,6 +443,7 @@ const CometChatCallButtons = (props: CallButtonsPropsType) => {
         {(activeUser || activeGroup) && !hideVoiceCallButton ? (
           <div className="cometchat-call-button__voice">
             <CometChatButton
+              data-mixpanel-action="start-voice-call"
               {...ccBtnDisabledPropSpreadObject}
               hoverText={getLocalizedString("call_button_voice_hover")}
               iconURL={audioCall}
@@ -454,6 +455,7 @@ const CometChatCallButtons = (props: CallButtonsPropsType) => {
         {(activeUser || activeGroup) && !hideVideoCallButton ? (
           <div className="cometchat-call-button__video">
             <CometChatButton
+              data-mixpanel-action="start-video-call"
               {...ccBtnDisabledPropSpreadObject}
               hoverText={getLocalizedString("call_button_video_hover")}
               iconURL={videoCall}

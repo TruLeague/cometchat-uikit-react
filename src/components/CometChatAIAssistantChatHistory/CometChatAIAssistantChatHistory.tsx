@@ -288,7 +288,8 @@ const CometChatAIAssistantChatHistory = (props: CometChatAIAssistantChatHistoryP
     return (
       <div className='cometchat-ai-assistant-chat-history__list-item-container'>
         {getMessageDateHeader(message, i)}
-        <div 
+        <div
+          data-mixpanel-action="open-ai-chat-history-item"
           onClick={() => {
             if (onMessageClicked) {
               onMessageClicked(message);
@@ -447,6 +448,7 @@ const CometChatAIAssistantChatHistory = (props: CometChatAIAssistantChatHistoryP
       <div className='cometchat-ai-assistant-chat-history__header'>
         <h3 className="cometchat-ai-assistant-chat-history__title">{getLocalizedString("ai_assistant_chat_history_title")}</h3>
         <button
+          data-mixpanel-action="close-ai-chat-history"
           className="cometchat-ai-assistant-chat-history__close"
           onClick={onClose}
           aria-label="Close chat history"
@@ -462,7 +464,7 @@ const CometChatAIAssistantChatHistory = (props: CometChatAIAssistantChatHistoryP
   function getNewChatButton() {
     return (
       <div className="cometchat-ai-assistant-chat-history__header-container-new-chat-container">
-        <CometChatButton onClick={()=>{
+        <CometChatButton data-mixpanel-action="start-ai-assistant-chat" onClick={()=>{
           if(onNewChatClicked){
             onNewChatClicked()
           }

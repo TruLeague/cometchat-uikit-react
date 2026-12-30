@@ -326,6 +326,7 @@ const CometChatThreadHeader = (props: CometChatThreadHeaderProps) => {
         try {
             return (
                 <CometChatButton
+                    data-mixpanel-action="close-message-thread"
                     iconURL={closeIcon}
                     hoverText={getLocalizedString("thread_close_hover")}
                     onClick={onClose}
@@ -390,6 +391,7 @@ const CometChatThreadHeader = (props: CometChatThreadHeaderProps) => {
             }
             return (
                 <div
+                    data-mixpanel-action={onSubtitleClicked ? "go-to-thread-parent-message" : undefined}
                     className={`cometchat-thread-header__top-bar-subtitle-text ${onSubtitleClicked ? "cometchat-thread-header__top-bar-subtitle-text-clickable" : ""}`}
                     onClick={onClick}
                 >

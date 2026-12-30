@@ -281,6 +281,7 @@ useEffect(()=> {
             {title}
           </div>
           <button
+            data-mixpanel-action="cancel-create-poll"
             className="cometchat-create-poll__header-close-icon-wrapper"
             onClick={() => ccCloseClicked && ccCloseClicked()}
             aria-label="Close poll creation"
@@ -295,6 +296,7 @@ useEffect(()=> {
               {getLocalizedString("polls_question")}
             </label>
             <input
+              data-mixpanel-action="edit-poll-question"
               id="cometchat-create-poll-question"
               className="cometchat-create-poll__body-question-input"
               type="text"
@@ -314,6 +316,7 @@ useEffect(()=> {
               {inputOptionItems.map((option, i) => (
                 <div key={i} className="cometchat-create-poll__body-option">
                   <input
+                    data-mixpanel-action="edit-poll-option"
                     className="cometchat-create-poll__body-option-input"
                     type="text"
                     placeholder={answerPlaceholderText}
@@ -330,6 +333,7 @@ useEffect(()=> {
                   />
                   {i > 1 &&
                     <button
+                      data-mixpanel-action="remove-poll-option"
                       className="cometchat-create-poll__body-option-remove-wrapper"
                       onClick={() => removePollOption(i)}
                       aria-label={`Remove option ${i + 1}`}
@@ -347,6 +351,7 @@ useEffect(()=> {
         <div className='cometchat-create-poll__footer'>
             {inputOptionItems.length < 12 && (
               <button
+                data-mixpanel-action="add-poll-option"
                 className="cometchat-create-poll__body-options-add-button"
                 type="button"
                 onClick={addPollOption}>+ {addAnswerText}
@@ -362,6 +367,7 @@ useEffect(()=> {
             }
             <div    className={`cometchat-create-poll__button ${!isCreatePollEnabled ? "cometchat-create-poll__button-disabled" : " "}`}>
             <CometChatButton
+              data-mixpanel-action="create-poll"
               onClick={createPoll} disabled={!isCreatePollEnabled} isLoading={isLoading && isCreatePollEnabled} text={createPollButtonText}/>
             </div>
     

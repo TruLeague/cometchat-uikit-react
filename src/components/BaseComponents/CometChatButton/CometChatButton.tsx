@@ -1,6 +1,7 @@
 import { AriaAttributes, MouseEvent } from "react";
 import LoadingIcon from '../../../assets/loading_animation.svg'
 interface ButtonProps extends Pick<AriaAttributes, "aria-haspopup" | "aria-expanded" | "aria-controls"> {
+    "data-mixpanel-action"?: string;
     text?: string,
     hoverText?: string,
     iconURL?: string,
@@ -32,6 +33,7 @@ const CometChatButton = (props: ButtonProps) => {
         <div className="cometchat">
             <button
                 type="button"
+                data-mixpanel-action={props["data-mixpanel-action"]}
                 onMouseUp={(event) => event?.stopPropagation()}
                 onMouseDown={(event) => event?.stopPropagation()}
                 className="cometchat-button"

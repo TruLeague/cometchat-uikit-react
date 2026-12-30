@@ -143,6 +143,7 @@ const CometChatFileBubble = (props: FileBubbleProps) => {
                     ></circle>
                 </svg>
                 <div
+                    data-mixpanel-action="cancel-chat-file-download"
                     className="cometchat-file-bubble__tail-view-download-stop-wrapper"
                     onClick={cancelDownload}
                     role="button"
@@ -180,6 +181,7 @@ const CometChatFileBubble = (props: FileBubbleProps) => {
 
                     {isDownloading ? getProgressBar() : (
                         <div
+                            data-mixpanel-action="download-chat-file"
                             className="cometchat-file-bubble__tail-view-download-wrapper"
                             onClick={downloadFile}
                             role="button"

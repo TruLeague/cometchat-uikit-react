@@ -39,6 +39,7 @@ const CometChatAvatar = (props: CometChatAvatarProps) => {
         }}>
             <div
                 className="cometchat-avatar"
+                data-mixpanel-action={isInteractive ? "view-user-profile" : undefined}
                 onClick={isInteractive ? onClick : undefined}
                 style={isInteractive ? { cursor: "pointer" } : undefined}
                 onKeyDown={isInteractive ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(); } } : undefined}

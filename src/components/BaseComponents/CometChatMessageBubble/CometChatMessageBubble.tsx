@@ -1,3 +1,4 @@
+import { getChatMenuAction } from "../../../utils/mixpanelActionNames";
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CometChatContextMenu } from "../CometChatContextMenu/CometChatContextMenu";
@@ -443,6 +444,7 @@ const CometChatMessageBubble = (props: MessageBubbleProps) => {
     }
     const sheetContent = (
       <div
+        data-mixpanel-action="close-message-actions"
         className="cometchat-message-bubble__mobile-options-backdrop"
         onClick={closeMobileOptions}
         onTouchStart={closeMobileOptions}
@@ -484,6 +486,7 @@ const CometChatMessageBubble = (props: MessageBubbleProps) => {
                     key={`${option.id}-${index}`}
                     type="button"
                     className="cometchat-message-bubble__mobile-options-item"
+                    data-mixpanel-action={getChatMenuAction(option.id, "message")}
                     onClick={(event) => {
                       event.stopPropagation();
                       handleMobileOptionSelect(option);
@@ -506,6 +509,7 @@ const CometChatMessageBubble = (props: MessageBubbleProps) => {
                 ))}
               </div>
               <button
+                data-mixpanel-action="close-message-actions"
                 className="cometchat-message-bubble__mobile-options-cancel"
                 type="button"
                 onClick={(event) => {
@@ -550,6 +554,7 @@ const CometChatMessageBubble = (props: MessageBubbleProps) => {
         }}
       >
         <CometChatContextMenu
+          mixpanelScope="message"
           disableBackgroundInteraction={true}
           useParentContainer={true}
           key={showOptions ? 'hovered' : 'not-hovered'}
@@ -710,6 +715,7 @@ const CometChatMessageBubble = (props: MessageBubbleProps) => {
                 }}
               >
                 <div
+                   data-mixpanel-action={panelType === "mobile" ? "open-mobile-message-actions" : "open-message-options"}
                    onMouseEnter={panelType !== "mobile" ? showMessageOptions : undefined}
                    onTouchStart={panelType === "mobile" ? handleSwipeStart : handleTouchStart}
                    onTouchMove={panelType === "mobile" ? handleSwipeMove : undefined}

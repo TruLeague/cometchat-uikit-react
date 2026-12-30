@@ -117,6 +117,7 @@ const CometChatMessageInformation = (props: MessageInformationProps) => {
     try {
       return (
         <CometChatButton
+          data-mixpanel-action="close-message-info"
           iconURL={closeIcon}
           hoverText={getLocalizedString("message_information_close_hover")}
           onClick={onClose}

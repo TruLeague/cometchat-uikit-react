@@ -154,7 +154,7 @@ const CometChatOutgoingCall = (props: OutgoingCallProps) => {
                         }
                         {cancelButtonView ? cancelButtonView :
                             <div className="cometchat-outgoing-call__button">
-                                <CometChatButton onClick={onClose} iconURL={endCallIcon} />
+                                <CometChatButton data-mixpanel-action="cancel-outgoing-call" onClick={onClose} iconURL={endCallIcon} />
                             </div>
                         }
                     </div>}

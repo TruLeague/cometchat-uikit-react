@@ -10,6 +10,7 @@ const CometChatSendButtonView = ({ isButtonDisabled }: { isButtonDisabled: boole
 
   return (
     <button
+      data-mixpanel-action={isStreaming ? "stop-ai-assistant-response" : "send-ai-assistant-message"}
       type="button"
       aria-label={isStreaming ? "Stop streaming message" : "Send message"}
       disabled={isButtonDisabled}

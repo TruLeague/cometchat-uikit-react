@@ -4311,7 +4311,7 @@ const CometChatMessageList = (props: MessageListProps) => {
       if (item?.getReplyCount() && !item?.getDeletedAt()) {
         return (
           <div className="cometchat-message-bubble__thread-view-replies">
-            <CometChatButton text={getThreadCount(item)} hoverText={getThreadCount(item)} iconURL={repliesRightIcon} onClick={() => {
+            <CometChatButton data-mixpanel-action="open-message-thread" text={getThreadCount(item)} hoverText={getThreadCount(item)} iconURL={repliesRightIcon} onClick={() => {
               openThreadView(item)
             }} />
           </div>
@@ -4909,6 +4909,7 @@ const getStatusInfoView: (item: CometChat.BaseMessage) => any = useCallback(
             <div
             className="cometchat-message-list__message-indicator">
               <CometChatButton
+                data-mixpanel-action="scroll-to-latest-message"
                 text={newMessageTextRef.current}
                 iconURL={downArrow}
                 onClick={() => {

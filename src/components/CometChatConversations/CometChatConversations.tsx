@@ -1652,6 +1652,7 @@ export function CometChatConversations(props: ConversationsProps) {
       return (
         <div className="cometchat-conversations__trailing-view-options">
           <CometChatContextMenu
+            mixpanelScope="conversation"
             data={curOptions as unknown as CometChatActionsIcon[]}
             topMenuSize={2}
             placement={Placement.left}
@@ -1747,7 +1748,7 @@ export function CometChatConversations(props: ConversationsProps) {
         case SelectionMode.multiple:
           return (
             <div className="cometchat-conversations__multiple-select">
-              <CometChatCheckbox
+              <CometChatCheckbox data-mixpanel-action="select-conversation"
                 onCheckBoxValueChanged={(e) =>
                   onSelect?.(conversation, e.checked)
                 }
@@ -1826,6 +1827,7 @@ export function CometChatConversations(props: ConversationsProps) {
               title={resolveDisplayName(conversation.getConversationWith().getName(), conversation.getConversationType() === "user" ? conversation.getConversationWith() as CometChat.User : null)}
               titleView={titleView ? titleView(conversation) : undefined}
               leadingView={leadingView ? leadingView(conversation) : undefined}
+              data-mixpanel-action="open-conversation"
               onListItemClicked={(e) => onItemClick?.(conversation)}
               subtitleView={getListItemSubtitleView(conversation)}
               menuView={getListItemMenuView(conversation)}
@@ -1888,6 +1890,8 @@ export function CometChatConversations(props: ConversationsProps) {
     return (
       <div className="cometchat-backdrop cometchat-conversations__trailing-view-options-delete-backdrop">
         <CometChatConfirmDialog
+          confirmAction="delete-conversation"
+          cancelAction="cancel-delete-conversation"
           title={confirmDialogTitleRef.current}
           messageText={confirmDialogMessageRef.current}
           cancelButtonText={cancelButtonTextRef.current}

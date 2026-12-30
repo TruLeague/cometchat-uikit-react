@@ -279,7 +279,7 @@ function List<T>(props: ListProps<T>): JSX.Element {
     };
   
     return (
-      <div className="cometchat-list__header-search-bar" onClick={handleClick}>
+      <div className="cometchat-list__header-search-bar" data-mixpanel-action="open-chat-list-search" onClick={handleClick}>
         {searchView || (
           <CometChatSearchBar
             onChange={handleSearchChanged}

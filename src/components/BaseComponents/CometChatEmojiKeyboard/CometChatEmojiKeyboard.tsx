@@ -71,6 +71,7 @@ const CometChatEmojiKeyboard = (props: EmojiKeyboardProps) => {
       >
         {Object.keys(emojiData).map((item: string, index: number) => (
           <div
+            data-mixpanel-action="insert-emoji"
             key={item + index}
             className='cometchat-emoji-keyboard__list-item'
             title={item}
@@ -145,6 +146,7 @@ const CometChatEmojiKeyboard = (props: EmojiKeyboardProps) => {
           {emojiDataState.map(
             (emoji: CometChatEmojiCategory, counter: number) => (
               <div
+                data-mixpanel-action="select-emoji-category"
                 key={counter + emoji.id}
                 onClick={() => {
                   scrollToElement(emoji.id);
@@ -185,7 +187,7 @@ const CometChatEmojiKeyboard = (props: EmojiKeyboardProps) => {
           )}
         </div>
         <div className='cometchat-emoji-keyboard__search'>
-          <CometChatSearchBar
+          <CometChatSearchBar data-mixpanel-action="search-emojis"
             placeholderText={getLocalizedString("emoji_search_placeholder")}
             onChange={filterEmojis}
             searchText={searchString}

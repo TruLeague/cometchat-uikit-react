@@ -258,6 +258,7 @@ export const CometChatReactions: React.FC<ReactionsProps> = ({
     const reactionChildUi = (reaction: CometChat.ReactionCount) => {
         return (
             <button
+                data-mixpanel-action="toggle-message-reaction"
                 className={reaction?.getReactedByMe() ? "cometchat-reactions__reaction-you" : "cometchat-reactions__reaction"}
                 aria-label={`Reacted with ${reaction.getReaction()} ${reaction.getCount()} times${reaction?.getReactedByMe() ? ', you reacted' : ''}`}
                 onClick={() => {

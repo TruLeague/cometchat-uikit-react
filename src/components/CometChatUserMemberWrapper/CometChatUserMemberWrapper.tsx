@@ -162,6 +162,7 @@ export function CometChatUserMemberWrapper(props: MentionsProps) {
                     @
                   </div>
                 )}
+                data-mixpanel-action="open-chat-user-details"
                 onListItemClicked={() => onItemClick?.(null)}
               />
             </div>

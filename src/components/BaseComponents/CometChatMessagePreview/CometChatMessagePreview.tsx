@@ -109,6 +109,7 @@ const CometChatMessagePreview: FC<CometChatMessagePreviewProps> = ({
             {previewSubtitle}
             {!hideCloseButton && (
               <button
+                data-mixpanel-action="close-reply-preview"
                 type='button'
                 onClick={handleClose}
                 className='cometchat-message-preview__close_button'

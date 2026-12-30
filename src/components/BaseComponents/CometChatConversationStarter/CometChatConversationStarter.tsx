@@ -107,6 +107,7 @@ const CometChatConversationStarter = (props: CometChatConversationStarterProps) 
                     {suggestions && suggestions.map((reply, index) => (
                         <div key={reply} className="cometchat-conversation-starter__item">
                             <button
+                                data-mixpanel-action="send-conversation-starter"
                                 className="cometchat-conversation-starter__item-button"
                                 aria-label={`Send suggestion: ${reply}`}
                                 onClick={() => onSuggestionClicked && onSuggestionClicked(reply)} >{reply}</button>

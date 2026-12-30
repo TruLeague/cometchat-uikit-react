@@ -752,6 +752,7 @@ export function CometChatGroupMembers(props: GroupMembersProps) {
       ) {
         return (
           <CometChatContextMenu
+            mixpanelScope="group-member"
             placement={Placement.left}
             data={groupMemberOptionsProps as unknown as CometChatActionsIcon[]}
             onOptionClicked={(e: CometChatOption) => {
@@ -767,6 +768,7 @@ export function CometChatGroupMembers(props: GroupMembersProps) {
       }
       return <>
         <CometChatContextMenu
+          mixpanelScope="group-member"
           placement={Placement.left}
           topMenuSize={1}
           data={groupMemberOptions as unknown as CometChatActionsIcon[]}
@@ -804,7 +806,7 @@ export function CometChatGroupMembers(props: GroupMembersProps) {
       }
       if (selectionMode === SelectionMode.multiple) {
         return (
-          <CometChatCheckbox
+          <CometChatCheckbox data-mixpanel-action="select-group-member"
             onCheckBoxValueChanged={(e) => onSelect?.(groupMember, e.checked)}
           />
         );
@@ -915,7 +917,7 @@ export function CometChatGroupMembers(props: GroupMembersProps) {
         <div
           className={`cometchat-group-members__list-item ${!hideUserStatus ? `cometchat-group-members__list-item-${status}` : ''}`}
         >
-          <CometChatListItem {...listItemProps} />
+          <CometChatListItem {...listItemProps} data-mixpanel-action="select-group-member" />
         </div>
       );
     } catch (error) {

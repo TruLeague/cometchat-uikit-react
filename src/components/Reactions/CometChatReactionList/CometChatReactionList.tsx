@@ -327,6 +327,7 @@ export const CometChatReactionList: React.FC<ReactionListProps> = ({
     
             return reactionsObject.map((reactionObject) => (
                 <button
+                    data-mixpanel-action="filter-message-reactions"
                     type="button"
                     className={`cometchat-reaction-list__tabs-tab ${selectedReaction === reactionObject.id && "cometchat-reaction-list__tabs-tab-active"}`}
                     onClick={() => { setSelectedReaction(reactionObject.id); selectedRecRef.current = reactionObject.id }}
@@ -399,6 +400,7 @@ export const CometChatReactionList: React.FC<ReactionListProps> = ({
                                             </div>}
                                             avatarURL={reaction?.getReactedBy()?.getAvatar()}
                                             avatarName={resolveDisplayName(reaction?.getReactedBy()?.getName() || "", reaction?.getReactedBy())}
+                                            data-mixpanel-action={isMyReaction(reaction) ? "remove-message-reaction" : "select-chat-list-item"}
                                             onListItemClicked={() => {
                                                 if (isMyReaction(reaction)) {
                                                     updateMessageToRemoveReactionLocally(reaction);

@@ -156,6 +156,7 @@ export class StickersExtensionDecorator extends DataSourceDecorator {
           }
         >
           <CometChatButton
+            data-mixpanel-action="open-sticker-picker"
             hoverText={getLocalizedString("message_composer_sticker_hover")}
             // Change the icon based on the state of showKeyboard
             iconURL={!showKeyboard ? openIconURL : closeIconURL}

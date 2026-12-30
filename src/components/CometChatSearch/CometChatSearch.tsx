@@ -889,12 +889,14 @@ export function CometChatSearch(props: SearchProps) {
         {!hideBackButton && (
           <div className="cometchat-search__back-button">
             <CometChatButton
+              data-mixpanel-action="close-chat-search"
               aria-label="back" iconURL={BackIcon} onClick={onBack}/>
           </div>
         )}
         <div className="cometchat-search__search-bar">
           <div className="cometchat-search__input">
             <input
+              data-mixpanel-action="search-chat-messages-and-conversations"
               ref={searchInputRef}
               type="text"
               value={searchValue}
@@ -904,7 +906,7 @@ export function CometChatSearch(props: SearchProps) {
             />
                       {(searchValue || activeFilters.length > 0) && (
             <div className="cometchat-search__input-clear-button">
-              <CometChatButton onClick={handleClearSearch}
+              <CometChatButton data-mixpanel-action="clear-chat-search" onClick={handleClearSearch}
                 ariaLabel="Clear search" iconURL={CloseIcon} />
             </div>
 
@@ -918,6 +920,7 @@ export function CometChatSearch(props: SearchProps) {
         <div className="cometchat-search__body-filters">
           {getVisibleFilters().map((id) => (
             <div
+              data-mixpanel-action={`toggle-chat-search-${id}-filter`}
               onClick={() => toggleFilter(id)}
               key={id}
               className={`cometchat-search__body-filter cometchat-search__body-filter-${id}  ${activeFilters.includes(id)

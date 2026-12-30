@@ -64,6 +64,7 @@ const CometChatDocumentBubble = (props: DocumentBubbleProps) => {
                 </div>
 
                 <button
+                    data-mixpanel-action="open-chat-document"
                     type="button"
                     className="cometchat-document-bubble__button"
                     title={buttonText} 

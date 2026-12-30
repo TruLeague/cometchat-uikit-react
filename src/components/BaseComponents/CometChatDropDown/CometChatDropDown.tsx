@@ -103,6 +103,7 @@ const CometChatDropDown = (props: DropDownProps) => {
         <div className="cometchat">
             <div className="cometchat-dropdown" onKeyDown={handleKeyDown}>
                 <button
+                    data-mixpanel-action="open-chat-dropdown"
                     type="button"
                     name="button"
                     className="cometchat-dropdown__placeholder-text"
@@ -127,6 +128,7 @@ const CometChatDropDown = (props: DropDownProps) => {
                 >
                     {options.map((option: string, index: number) => (
                         <div
+                            data-mixpanel-action="select-chat-dropdown-option"
                             key={index}
                             role="option"
                             tabIndex={dropdownVisible ? 0 : -1}

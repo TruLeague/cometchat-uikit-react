@@ -44,7 +44,8 @@ const CometChatImageBubble = (props: ImageBubbleProps) => {
 
     const getImageBubbleView = () => {
         return (
-            <div 
+            <div
+                data-mixpanel-action="open-chat-image"
                 className={`cometchat-image-bubble ${isSentByMe ? "cometchat-image-bubble-outgoing" : "cometchat-image-bubble-incoming"}`} 
                 onClick={() => onImageClicked({ src })}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onImageClicked({ src }); } }}

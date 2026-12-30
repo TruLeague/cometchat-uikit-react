@@ -97,6 +97,7 @@ const CometChatSmartReplies = (props: CometChatSmartRepliesProps) => {
                     <div className="cometchat-smart-replies__items-container">
                         {replies.map((reply, index) => (
                             <button
+                                data-mixpanel-action="send-smart-reply"
                                 key={index}
                                 className="cometchat-smart-replies__item-button"
                                 aria-label={`Send smart reply: ${reply}`}
@@ -123,6 +124,7 @@ const CometChatSmartReplies = (props: CometChatSmartRepliesProps) => {
                             {titleText}
                         </div>
                         <button
+                            data-mixpanel-action="close-smart-replies"
                             className="cometchat-smart-replies__header-close-button"
                             aria-label="Close smart replies"
                             onClick={() => closeCallback && closeCallback()}
