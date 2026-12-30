@@ -3152,6 +3152,7 @@ try {
         ) : (
         <>
         <div
+          data-mixpanel-action="enter-chat-message"
           onKeyUp={onKeyUp}
           onKeyDown={onKeyDown}
           contentEditable={

@@ -585,7 +585,7 @@ export const CometChatMessageHeader = (props: MessageHeaderProps) => {
                 return itemView;
             } else {
                 return (
-                    <CometChatListItem style={messageHeaderStyle} onListItemClicked={onItemClick} avatarName={resolveDisplayName(userRef.current?.getName() || groupRef.current?.getName() || "", userRef.current || null)}
+                    <CometChatListItem data-mixpanel-action="open-chat-details" style={messageHeaderStyle} onListItemClicked={onItemClick} avatarName={resolveDisplayName(userRef.current?.getName() || groupRef.current?.getName() || "", userRef.current || null)}
                         avatarURL={userRef.current?.getAvatar() || groupRef.current?.getIcon() || ""}
                         title={resolveDisplayName(userRef.current?.getName() || groupRef.current?.getName() || "", userRef.current || null)} subtitleView={getSubtitleView()} titleView={titleView} trailingView={trailingView} leadingView={leadingView} />
                 )

@@ -1,3 +1,4 @@
+import { getAttachmentAction } from "../../../utils/mixpanelActionNames";
 import { useEffect, useRef } from "react";
 import {
   CometChatActionsView,
@@ -82,6 +83,7 @@ const CometChatActionSheet = (props: ActionSheetProps) => {
             return (
               <div
                 className='cometchat-action-sheet__item'
+                data-mixpanel-action={getAttachmentAction(action.id)}
                 key={`cometchat-action-sheet__item-${index}`}
                 role='menuitem'
                 tabIndex={0}

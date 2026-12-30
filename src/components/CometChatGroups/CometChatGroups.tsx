@@ -519,6 +519,7 @@ export function CometChatGroups(props: GroupsProps) {
                             subtitleView={getSubtitleView(group)}
                             menuView={getMenuView(group)}
                             trailingView={getTailView(group)}
+                            data-mixpanel-action="open-group-conversation"
                             onListItemClicked={e => onItemClick?.(group)}
                         />
                     </div>

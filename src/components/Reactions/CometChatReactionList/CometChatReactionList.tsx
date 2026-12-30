@@ -400,6 +400,7 @@ export const CometChatReactionList: React.FC<ReactionListProps> = ({
                                             </div>}
                                             avatarURL={reaction?.getReactedBy()?.getAvatar()}
                                             avatarName={resolveDisplayName(reaction?.getReactedBy()?.getName() || "", reaction?.getReactedBy())}
+                                            data-mixpanel-action={isMyReaction(reaction) ? "remove-message-reaction" : "select-chat-list-item"}
                                             onListItemClicked={() => {
                                                 if (isMyReaction(reaction)) {
                                                     updateMessageToRemoveReactionLocally(reaction);

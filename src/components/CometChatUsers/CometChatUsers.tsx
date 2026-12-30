@@ -579,6 +579,7 @@ export function CometChatUsers(props: UsersProps) {
               subtitleView={subtitleView?.(user)}
               trailingView={getDefaultListItemTailView(user)}
               menuView={getDefaultListItemMenuView(user)}
+              data-mixpanel-action="select-chat-user"
               onListItemClicked={(e) => {
                 onItemClick?.(user);
                 setSelectedUsers((prevState) => {

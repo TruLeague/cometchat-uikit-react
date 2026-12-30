@@ -723,6 +723,7 @@ export function useCometChatSearchMessagesList(props: UseCometChatSearchMessages
       return (
         <div className="cometchat-search-messages__trailing-view-options">
           <CometChatContextMenu
+            mixpanelScope="message"
             data={curOptions as unknown as CometChatActionsIcon[]}
             topMenuSize={2}
             placement={Placement.left}
@@ -774,6 +775,7 @@ const getMessageTitle = useCallback((message: CometChat.BaseMessage): string => 
                 title={getMessageTitle(message)}
                 titleView={titleView ? titleView(message) : undefined}
                 leadingView={leadingView ? leadingView(message) : getListItemLeadingView(message)}
+                data-mixpanel-action="open-message-search-result"
                 onListItemClicked={(e) => onItemClick?.(message,searchKeyword)}
                 subtitleView={getListItemSubtitleView(message)}
                 menuView={getListItemMenuView(message)}

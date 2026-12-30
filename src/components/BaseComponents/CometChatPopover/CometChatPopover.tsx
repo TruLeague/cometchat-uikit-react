@@ -440,6 +440,7 @@ const CometChatPopover = forwardRef<{
                             }
                         }}
                         className="cometchat-popover__button"
+                        data-mixpanel-action="open-chat-popover"
                         onMouseEnter={onPopoverMouseEnter}
                         onMouseLeave={onPopoverMouseLeave}
                     >

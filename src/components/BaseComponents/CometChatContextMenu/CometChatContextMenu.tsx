@@ -5,7 +5,9 @@ import { Placement } from '../../../Enums/Enums';
 import { fireClickEvent } from '../../../utils/util';
 import { isMobileDevice } from '../../../utils/util';
 import { useCometChatFrameContext } from '../../../context/CometChatFrameContext';
+import { getChatMenuAction, type ChatMenuScope } from "../../../utils/mixpanelActionNames";
 interface ContextMenuProps {
+    mixpanelScope?: ChatMenuScope;
     /* data to be used for the menu items. */
     data: Array<CometChatActionsIcon | CometChatActionsView | CometChatOption>,
     /* to specify how many menu items should be visible by default. */
@@ -37,6 +39,7 @@ const CometChatContextMenu = (props: ContextMenuProps) => {
     const [showSubMenu, setShowSubMenu] = React.useState<boolean>(false);
     const {
         data,
+        mixpanelScope,
         topMenuSize = 2,
         moreIconHoverText,
         onOptionClicked,
@@ -292,6 +295,7 @@ const CometChatContextMenu = (props: ContextMenuProps) => {
                                         role={isSubMenu ? "menuitem" : "button"}
                                         tabIndex={isSubMenu ? (focusedIndex === index ? 0 : -1) : 0}
                                         aria-label={menuData?.title}
+                                        data-mixpanel-action={getChatMenuAction(menuData.id, mixpanelScope)}
                                     >
                                         <div className={isSubMenu ? `cometchat-menu-list__sub-menu-list-item-icon cometchat-menu-list__sub-menu-list-item-icon-${menuData.id}` : `cometchat-menu-list__main-menu-item-icon cometchat-menu-list__main-menu-item-icon-${menuData.id}`} style={menuData?.iconURL ? { WebkitMask: `url(${menuData?.iconURL}) center center no-repeat`,display:"flex" } : undefined} aria-hidden="true" />
                                         {isSubMenu ? <label className={`cometchat-menu-list__sub-menu-item-title cometchat-menu-list__sub-menu-item-title-${menuData.id}`}>{menuData?.title}</label> : ""}
@@ -309,6 +313,7 @@ const CometChatContextMenu = (props: ContextMenuProps) => {
                                 role={isSubMenu ? "menuitem" : "button"}
                                 tabIndex={isSubMenu ? (focusedIndex === index ? 0 : -1) : 0}
                                 aria-label={menuData?.title}
+                                data-mixpanel-action={getChatMenuAction(menuData.id, mixpanelScope)}
                                 onKeyDown={handleMenuItemKeyDown}
                                 onClick={() => {
                                     setShowSubMenu(false);
@@ -350,7 +355,7 @@ const CometChatContextMenu = (props: ContextMenuProps) => {
                 </div>
             )
         }
-    }, [placement, data, onOptionClicked, getMoreButton, disableBackgroundInteraction, focusedIndex])
+    }, [placement, data, onOptionClicked, getMoreButton, disableBackgroundInteraction, focusedIndex, mixpanelScope])
         
     const getTopMostCometChatElement = (): HTMLElement | undefined => {
         if(!moreButtonRef.current) return;

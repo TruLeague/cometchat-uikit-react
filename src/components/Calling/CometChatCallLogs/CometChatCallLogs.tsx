@@ -593,6 +593,7 @@ const CometChatCallLogs = (props: CallLogsProps) => {
                   verifyCallUser(item, loggedInUser!)?.icon
                 }
                 avatarName={verifyCallUser(item, loggedInUser!)?.getName()}
+                data-mixpanel-action="open-call-details"
                 onListItemClicked={(e) => onItemClick && onItemClick?.(item)}
                 subtitleView={getListItemSubtitleView(item)}
                 trailingView={getListItemTailView(item)}
