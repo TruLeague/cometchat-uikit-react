@@ -578,12 +578,14 @@ const CometChatIncomingCall = (props: IncomingCallProps) => {
           <div className="cometchat-incoming-call__button-group">
             <div className="cometchat-incoming-call__button-decline">
               <CometChatButton
+                data-mixpanel-action="decline-incoming-call"
                 text={declineButtonTextRef.current}
                 onClick={() => rejectIncomingCall(CometChatUIKitConstants.calls.rejected)}
               />
             </div>
             <div className="cometchat-incoming-call__button-accept">
               <CometChatButton
+                data-mixpanel-action="accept-incoming-call"
                 text={acceptButtonTextRef.current}
                 onClick={() => acceptIncomingCall()}
               />

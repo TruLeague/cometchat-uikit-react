@@ -133,6 +133,7 @@ const CometChatConversationSummary = (props: CometChatConversationSummaryProps) 
                             {titleText}
                         </div>
                         <button
+                            data-mixpanel-action="close-conversation-summary"
                             className="cometchat-conversation-summary__header-close-button"
                             onClick={() => closeCallback!()}
                             aria-label="Close conversation summary"

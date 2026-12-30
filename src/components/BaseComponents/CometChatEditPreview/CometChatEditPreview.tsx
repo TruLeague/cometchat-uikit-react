@@ -36,6 +36,7 @@ const CometChatEditPreview: FC<EditPreviewProps> = ({
         <p className='cometchat-edit-preview__title'>{previewTitle}</p>
         <p className='cometchat-edit-preview__subtitle'>{previewSubtitle}</p>
         <button
+          data-mixpanel-action="cancel-edit-message"
           type='button'
           onClick={onClose}
           aria-label='Close edit preview'

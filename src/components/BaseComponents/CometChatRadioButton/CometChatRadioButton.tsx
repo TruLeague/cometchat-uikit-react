@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useCometChatRadioButton } from "./useCometChatRadioButton";
 interface RadioButtonProps {
+    "data-mixpanel-action"?: string;
     /* default value of the radio button. */
     checked?: boolean;
     /* alternative name provided to the radio button. */
@@ -40,7 +41,7 @@ const CometChatRadioButton = (props: RadioButtonProps) => {
         <div className="cometchat">
             <div className="cometchat-radiobutton">
                 <label className="cometchat-radiobutton__label">
-                    <input type="radio" name={name} onChange={updateRadioState} disabled={disabled} value={id} />
+                    <input type="radio" data-mixpanel-action={props["data-mixpanel-action"]} name={name} onChange={updateRadioState} disabled={disabled} value={id} />
                     <span className="cometchat-radiobutton__selected"></span>
                     {labelText}
                 </label>

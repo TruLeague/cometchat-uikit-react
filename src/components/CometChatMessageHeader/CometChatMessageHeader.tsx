@@ -585,7 +585,7 @@ export const CometChatMessageHeader = (props: MessageHeaderProps) => {
                 return itemView;
             } else {
                 return (
-                    <CometChatListItem style={messageHeaderStyle} onListItemClicked={onItemClick} avatarName={resolveDisplayName(userRef.current?.getName() || groupRef.current?.getName() || "", userRef.current || null)}
+                    <CometChatListItem data-mixpanel-action="open-chat-details" style={messageHeaderStyle} onListItemClicked={onItemClick} avatarName={resolveDisplayName(userRef.current?.getName() || groupRef.current?.getName() || "", userRef.current || null)}
                         avatarURL={userRef.current?.getAvatar() || groupRef.current?.getIcon() || ""}
                         title={resolveDisplayName(userRef.current?.getName() || groupRef.current?.getName() || "", userRef.current || null)} subtitleView={getSubtitleView()} titleView={titleView} trailingView={trailingView} leadingView={leadingView} />
                 )
@@ -611,6 +611,7 @@ export const CometChatMessageHeader = (props: MessageHeaderProps) => {
                             }
                         }}
                         className="cometchat-message-header__back-button_mobile_app-wrapper"
+                        data-mixpanel-action="chat-go-back"
                         role="button"
                         aria-label="Back"
                         tabIndex={0}
@@ -632,7 +633,8 @@ export const CometChatMessageHeader = (props: MessageHeaderProps) => {
                     if (onBack) {
                         onBack()
                     }
-                }} className={isMobilePanel ? "cometchat-message-header__back-button-mobile" : "cometchat-message-header__back-button"}>
+                }} className={isMobilePanel ? "cometchat-message-header__back-button-mobile" : "cometchat-message-header__back-button"}
+                    data-mixpanel-action="chat-go-back">
                 </div>
             );
         } catch (error) {
@@ -691,6 +693,7 @@ export const CometChatMessageHeader = (props: MessageHeaderProps) => {
             return (
             <div className="cometchat-message-header__conversation-summary-button">
             <CometChatButton
+            data-mixpanel-action="open-conversation-summary"
             hoverText={getLocalizedString("ai_conversation_summary_title")}
             iconURL={ ConversationSummaryIcon}
             onClick={loadConversationSummary}
@@ -709,6 +712,7 @@ export const CometChatMessageHeader = (props: MessageHeaderProps) => {
             return (
                 <div className="cometchat-message-header__search-button">
                     <CometChatButton
+                        data-mixpanel-action="open-message-search"
                         hoverText={getLocalizedString("search_title")}
                         iconURL={SearchIcon}
                         onClick={onSearchOptionClicked}

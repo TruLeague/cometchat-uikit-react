@@ -62,6 +62,7 @@ const CometChatAIAssistantMessageBubble: React.FC<CometChatAIAssistantMessageBub
             a({ href, children, ...props }: any) {
               return (
                 <a
+                  data-mixpanel-action="open-ai-assistant-link"
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -77,6 +78,7 @@ const CometChatAIAssistantMessageBubble: React.FC<CometChatAIAssistantMessageBub
                 <>
                   <span className="cometchat-ai-assistant-message-bubble__image-intersection-start"></span>
                   <img
+                    data-mixpanel-action="open-ai-assistant-image"
                     {...props}
                     onClick={() => {
                       if (message)

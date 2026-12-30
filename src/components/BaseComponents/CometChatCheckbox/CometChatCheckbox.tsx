@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { useCometChatCheckbox } from "./useCometChatCheckbox";
 interface CheckboxProps {
+    "data-mixpanel-action"?: string;
     /* default value of the check-box. */
     checked?: boolean;
     /* text to be displayed for the check-box label. */
@@ -36,6 +37,7 @@ const CometChatCheckbox = (props: CheckboxProps) => {
                 <label className="cometchat-checkbox__label" htmlFor={checkboxId}>
                     <input
                         id={checkboxId}
+                        data-mixpanel-action={props["data-mixpanel-action"]}
                         type="checkbox"
                         onChange={updateCheckbox}
                         disabled={disabled}

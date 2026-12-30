@@ -4,6 +4,7 @@ import {getLocalizedString} from "../../../resources/CometChatLocalize/cometchat
 
 
 interface SearchBarProps {
+    "data-mixpanel-action"?: string;
     /* default value of search input. */
     searchText?: string;
     /* placeholder text of the input. */
@@ -42,6 +43,7 @@ const CometChatSearchBar = (props: SearchBarProps) => {
                 </label>
                 <input
                     id={searchId}
+                    data-mixpanel-action={props["data-mixpanel-action"]}
                     type="search"
                     className="cometchat-search-bar__input"
                     onChange={onInputChange}

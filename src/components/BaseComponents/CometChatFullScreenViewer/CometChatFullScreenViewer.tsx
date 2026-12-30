@@ -248,6 +248,7 @@ const CometChatFullScreenViewer: React.FC<FullScreenViewerProps> = ({
                 </div>
 
                 <button
+                    data-mixpanel-action="close-chat-image-viewer"
                     ref={closeButtonRef}
                     className="cometchat-fullscreen-viewer__close-button-wrapper"
                     onClick={handleCloseClick}

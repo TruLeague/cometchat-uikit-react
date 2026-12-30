@@ -81,7 +81,7 @@ const CometChatChangeScope = (props: ChangeScopeProps) => {
                             <div className="cometchat-change-scope__list-item-label">
                             {getLocalizedString(`member_scope_${listItr?.toLowerCase()}`)}
                             </div>
-                            <CometChatRadioButton
+                            <CometChatRadioButton data-mixpanel-action="select-group-member-role"
                                 name={CometChatUIKitConstants.radioNames.changeScope}
                                 id={listItr}
                                 checked={listItr === defaultSelection}
@@ -95,10 +95,10 @@ const CometChatChangeScope = (props: ChangeScopeProps) => {
                 </div> : null}
                 <div className="cometchat-change-scope__button-container">
                     <div className="cometchat-change-scope__cancel-button">
-                        <CometChatButton text={getLocalizedString("change_scope_confirm_no")} onClick={onCloseClick} />
+                        <CometChatButton data-mixpanel-action="cancel-group-member-role-change" text={getLocalizedString("change_scope_confirm_no")} onClick={onCloseClick} />
                     </div>
                     <div className={`cometchat-change-scope__submit-button ${defaultSelection == selectedValue ? "cometchat-change-scope__submit-button-disabled" : ""}`}>
-                        <CometChatButton isLoading={defaultSelection !== selectedValue && isLoading} disabled={defaultSelection === selectedValue || isLoading} text={buttonText} onClick={scopeChangeClicked} />
+                        <CometChatButton data-mixpanel-action="save-group-member-role-change" isLoading={defaultSelection !== selectedValue && isLoading} disabled={defaultSelection === selectedValue || isLoading} text={buttonText} onClick={scopeChangeClicked} />
                     </div>
 
                 </div>

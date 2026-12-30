@@ -3,6 +3,8 @@ import { getLocalizedString } from "../../../resources/CometChatLocalize/cometch
 import { CometChatButton } from "../CometChatButton/CometChatButton";
 
 interface ConfirmDialogProps {
+    confirmAction?: string;
+    cancelAction?: string;
     /** The title displayed at the top of the confirm dialog. */
     title?: string;
     /** The descriptive text inside the confirm dialog. */
@@ -34,6 +36,8 @@ const CometChatConfirmDialog = (props: ConfirmDialogProps) => {
         confirmButtonText = getLocalizedString("conversation_delete_confirm_yes"),
         onSubmitClick,
         onCancelClick,
+        confirmAction = "confirm-chat-dialog",
+        cancelAction = "cancel-chat-dialog",
     } = props;
     const [isLoading, setIsLoading] = useState(false);
     const [isError, setIsError] = useState(false);
@@ -132,7 +136,8 @@ if(onSubmitClick){
                 <div className="cometchat-confirm-dialog__button-group" role="group" aria-label={getLocalizedString("actions") || "Actions"}>
                     <div className="cometchat-confirm-dialog__button-group-cancel">
                         <CometChatButton 
-                            onClick={onCancelClick} 
+                            data-mixpanel-action={cancelAction}
+                            onClick={onCancelClick}
                             text={cancelButtonText}
                             ariaLabel={cancelButtonText || getLocalizedString("cancel")}
                         />
@@ -140,7 +145,8 @@ if(onSubmitClick){
                     <div className="cometchat-confirm-dialog__button-group-submit">
                         <CometChatButton 
                             isLoading={isLoading} 
-                            onClick={handleSubmitClick} 
+                            data-mixpanel-action={confirmAction}
+                            onClick={handleSubmitClick}
                             text={confirmButtonText}
                             ariaLabel={isLoading ? getLocalizedString("loading") || "Loading" : confirmButtonText || getLocalizedString("confirm")}
                         />

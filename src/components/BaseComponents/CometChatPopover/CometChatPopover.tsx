@@ -371,6 +371,7 @@ const CometChatPopover = forwardRef<{
 
         function getFullScreenOverlay() {
             return <div
+                data-mixpanel-action="close-chat-popover"
                 className="cometchat-popover__overlay"
                 role="presentation"
                 tabIndex={-1}
@@ -439,6 +440,7 @@ const CometChatPopover = forwardRef<{
                             }
                         }}
                         className="cometchat-popover__button"
+                        data-mixpanel-action="open-chat-popover"
                         onMouseEnter={onPopoverMouseEnter}
                         onMouseLeave={onPopoverMouseLeave}
                     >

@@ -578,6 +578,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                 ) : (
                     <>
                         <div
+                            data-mixpanel-action="discard-voice-recording"
                             className="cometchat-media-recorder-inline__delete"
                             onClick={handleCloseRecording}
                             role="button"
@@ -600,6 +601,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                                     {formatTime(counter)}
                                 </div>
                                 <div
+                                    data-mixpanel-action="stop-voice-recording"
                                     className="cometchat-media-recorder-inline__pause"
                                     onClick={handleStopRecording}
                                     role="button"
@@ -618,6 +620,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                         ) : (
                             <>
                                 <div
+                                    data-mixpanel-action="toggle-voice-recording-preview"
                                     className="cometchat-media-recorder-inline__play"
                                     onClick={handlePlayPreview}
                                     role="button"
@@ -636,6 +639,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                                     {isPlayingPreview ? `${formatTime(playbackTime)}/${formatTime(counter)}` : formatTime(counter)}
                                 </div>
                                 <div
+                                    data-mixpanel-action="restart-voice-recording"
                                     className="cometchat-media-recorder-inline__mic"
                                     onClick={() => {
                                         if (blobRef.current) {
@@ -724,6 +728,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                         {isRecording ? (
                             <>
                                 <div
+                                    data-mixpanel-action="discard-voice-recording"
                                     className="cometchat-media-recorder__recording-control-delete"
                                     onClick={handleCloseRecording}
                                     role="button"
@@ -740,6 +745,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                                 </div>
                                 {isPaused ?
                                     <div
+                                        data-mixpanel-action="start-or-resume-voice-recording"
                                         className="cometchat-media-recorder__recording-control-record"
                                         onClick={handleStartRecording}
                                         role="button"
@@ -756,6 +762,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                                     </div>
                                     :
                                     <div
+                                        data-mixpanel-action="pause-voice-recording"
                                         className="cometchat-media-recorder__recording-control-pause"
                                         onClick={handlePauseRecording}
                                         role="button"
@@ -772,6 +779,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                                     </div>
                                 }
                                 <div
+                                    data-mixpanel-action="stop-voice-recording"
                                     className="cometchat-media-recorder__recording-control-stop"
                                     onClick={handleStopRecording}
                                     role="button"
@@ -790,6 +798,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                         ) : (
                             <>
                                 <div
+                                    data-mixpanel-action="discard-voice-recording"
                                     className="cometchat-media-recorder__recording-control-delete"
                                     onClick={handleCloseRecording}
                                     role="button"
@@ -805,6 +814,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                                     <div className="cometchat-media-recorder__recording-control-delete-icon" aria-hidden="true" />
                                 </div>
                                 <div
+                                    data-mixpanel-action="start-or-resume-voice-recording"
                                     className={`cometchat-media-recorder__recording-control-record ${hasError ? "cometchat-media-recorder__recording-control-error" : ""}`}
                                     onClick={handleStartRecording}
                                     role="button"
@@ -820,6 +830,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                                     <div className={`cometchat-media-recorder__recording-control-record-icon`} aria-hidden="true" />
                                 </div>
                                 <div
+                                    data-mixpanel-action="stop-voice-recording"
                                     className="cometchat-media-recorder__recording-control-stop"
                                     onClick={handleStopRecording}
                                     role="button"
@@ -843,6 +854,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                         <CometChatAudioBubble src={mediaPreviewUrl} isSentByMe={true} />
                         <div className="cometchat-media-recorder__recorded-control" role="group" aria-label="Recording actions">
                             <div
+                                data-mixpanel-action="discard-voice-recording"
                                 className="cometchat-media-recorder__recorded-control-delete"
                                 onClick={handleCloseRecording}
                                 role="button"
@@ -858,6 +870,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                                 <div className="cometchat-media-recorder__recorded-control-delete-icon" aria-hidden="true" />
                             </div>
                             <div
+                                data-mixpanel-action="send-voice-recording"
                                 className="cometchat-media-recorder__recorded-control-send"
                                 onClick={handleSubmitRecording}
                                 role="button"
@@ -873,6 +886,7 @@ const CometChatMediaRecorder = forwardRef<CometChatMediaRecorderHandle, MediaRec
                                 <div className="cometchat-media-recorder__recorded-control-send-icon" aria-hidden="true" />
                             </div>
                             <div
+                                data-mixpanel-action="restart-voice-recording"
                                 className="cometchat-media-recorder__recorded-control-record"
                                 onClick={handleStartRecording}
                                 role="button"

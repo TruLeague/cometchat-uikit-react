@@ -168,6 +168,7 @@ const CometChatStreamMessageBubble: React.FC<CometChatStreamMessageBubbleProps> 
               a({ href, children, ...props }: any) {
                 return (
                   <a
+                    data-mixpanel-action="open-ai-assistant-link"
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -194,7 +195,7 @@ const CometChatStreamMessageBubble: React.FC<CometChatStreamMessageBubbleProps> 
         )}
 
         {((data?.getType() === CometChatUIKitConstants.streamMessageTypes.run_finished || !isStreaming) && fullMessage && fullMessage.trim() !== "" && !hasError) && (
-          <button type="button" title={getLocalizedString("message_list_option_copy")} className="cometchat-stream-message-bubble__copy" style={{ cursor: 'pointer' }} onClick={handleCopy} aria-label="Copy message">
+          <button data-mixpanel-action="copy-ai-assistant-message" type="button" title={getLocalizedString("message_list_option_copy")} className="cometchat-stream-message-bubble__copy" style={{ cursor: 'pointer' }} onClick={handleCopy} aria-label="Copy message">
           </button>
         )}
       </div>

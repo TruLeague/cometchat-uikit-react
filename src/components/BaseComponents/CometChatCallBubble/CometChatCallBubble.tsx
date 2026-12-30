@@ -55,7 +55,7 @@ const CometChatCallBubble = (props: CallBubbleProps) => {
                         </div>
                     </div>
                 </div>
-                {buttonText?.trim() && buttonText.trim()?.length > 0 ? <button className="cometchat-call-bubble__button" title={buttonText} onClick={() => onClicked ? onClicked(sessionId) : null}> {buttonText}</button> : null}
+                {buttonText?.trim() && buttonText.trim()?.length > 0 ? <button data-mixpanel-action="join-call-from-message" className="cometchat-call-bubble__button" title={buttonText} onClick={() => onClicked ? onClicked(sessionId) : null}> {buttonText}</button> : null}
 
             </div>
         </div>
